@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Передноворічний марафон краси</title>
-<meta name="description" content="Передноворічний марафон краси: краса і догляд зсередини. 5 днів усвідомленого догляду за собою з Ольгою Гончарук і нутриціологом Марією Довгаюк-Семенюк. Старт 10 грудня, участь 350 грн.">
+<meta name="description" content="Передноворічний марафон краси: краса і догляд зсередини. 5 днів усвідомленого догляду за собою з Ольгою Гончарук і нутриціологом Марією Довгаюк-Семенюк. Старт 15 грудня, участь 350 грн.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -251,7 +251,7 @@ body.is-success #success{display:block}
   <div class="hero-grid">
     <div class="hero-text">
       <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Старт 10 грудня</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Старт 15 грудня</span>
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2 9.5 4.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>5 днів онлайн</span>
       </div>
       <h1>Передноворічний марафон <em>краси</em></h1>
@@ -362,7 +362,7 @@ body.is-success #success{display:block}
       <div class="pbox">
         <div class="lbl">Вартість участі</div>
         <div class="amount">350 <span>грн</span></div>
-        <div class="start">Старт 10 грудня</div>
+        <div class="start">Старт 15 грудня</div>
         <a href="#pay" class="btn js-pay" data-cta="pay">Оплатити 350 грн</a>
         <small>Після успішної оплати ти отримаєш інформацію про подальші кроки для участі в марафоні.</small>
         <div class="pay-warn" role="status">Оплату ще не підключено. Посилання на платіжний сервіс додати.</div>
@@ -375,7 +375,7 @@ body.is-success #success{display:block}
   <div class="wrap">
     <h2>Часті запитання</h2>
     <div class="faq-list">
-      <details><summary>Коли старт?</summary><p>Марафон стартує 10 грудня.</p></details>
+      <details><summary>Коли старт?</summary><p>Марафон стартує 15 грудня.</p></details>
       <details><summary>Скільки коштує участь?</summary><p>Участь у марафоні коштує 350 грн.</p></details>
       <details><summary>Що входить у програму?</summary><p>5 тематичних днів: основний догляд за шкірою обличчя, додатковий догляд за обличчям, детокс шкіри і додаткове зволоження, догляд за тілом, краса зсередини.</p></details>
       <details><summary>Хто проводить марафон?</summary><p>Перші 4 дні веде Ольга Гончарук, beauty-експертка з 20-річним досвідом і засновниця бренду косметики Avangard Professional. П'ятий день веде Марія Довгаюк-Семенюк, кандидат біологічних наук, нутриціолог, член Асоціації нутриціологів України.</p></details>
@@ -394,7 +394,7 @@ body.is-success #success{display:block}
     </div>
     <div>
       <h2>Зустрінь Новий рік з турботою про себе</h2>
-      <p class="lead">Почни 10 грудня: догляд за обличчям і тілом, детокс, зволоження і краса зсередини.</p>
+      <p class="lead">Почни 15 грудня: догляд за обличчям і тілом, детокс, зволоження і краса зсередини.</p>
       <a href="#pay" class="btn" data-cta="final">Приєднатися за 350 грн</a>
     </div>
   </div>
@@ -415,7 +415,7 @@ body.is-success #success{display:block}
 </section>
 
 <div class="float" id="float">
-  <div class="t"><b>350 грн</b>старт 10 грудня</div>
+  <div class="t"><b>350 грн</b>старт 15 грудня</div>
   <a href="#pay" class="btn js-float" data-cta="floating">Хочу на марафон</a>
 </div>
 
@@ -425,7 +425,7 @@ const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // Wa
 const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot";
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
 const TESTERS_TEXT = "";  // або текст з реквізитами для оплати тестерів, показується під кнопкою
-const START = new Date("2026-12-10T00:00:00+02:00");
+const START = new Date("2026-12-15T00:00:00+02:00");
 /* ======================== */
 function track(n){try{(window.dataLayer=window.dataLayer||[]).push({event:"cta_click",cta:n})}catch(e){}}
 document.querySelectorAll("[data-cta]").forEach(el=>el.addEventListener("click",()=>track(el.dataset.cta)));
@@ -436,7 +436,7 @@ const fb=document.querySelector(".js-float"),ft=document.querySelector(".float .
 const ON_SUCCESS_PAGE=/\/success/.test(location.pathname)||new URLSearchParams(location.search).has("success");
 function route(){const ok=ON_SUCCESS_PAGE||location.hash==="#success";document.body.classList.toggle("is-success",ok);
  if(ok){fb.textContent="Перейти в бот";fb.href=TELEGRAM_URL;ft.innerHTML="<b>Ти в марафоні</b>доступ у боті";window.scrollTo(0,0)}
- else{fb.textContent="Хочу на марафон";fb.href="#pay";ft.innerHTML="<b>350 грн</b>старт 10 грудня"}}
+ else{fb.textContent="Хочу на марафон";fb.href="#pay";ft.innerHTML="<b>350 грн</b>старт 15 грудня"}}
 fb.addEventListener("click",e=>{if(document.body.classList.contains("is-success")){e.preventDefault();window.open(TELEGRAM_URL,"_blank","noopener")}});
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(ON_SUCCESS_PAGE){location.href="/";return}history.replaceState(null,"",location.pathname+location.search);route();window.scrollTo(0,0)}));
 window.addEventListener("hashchange",route);route();
