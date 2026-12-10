@@ -231,6 +231,21 @@ body.is-success #success{display:block}
 .ok h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin-bottom:16px}
 .steps{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;margin:26px 0}
 .steps ol{margin:0;padding-left:20px}.steps li{margin:8px 0;color:var(--ink2)}
+#testers-ok{display:none;min-height:100vh;padding:90px 0 60px}
+body.is-testers main,body.is-testers .top,body.is-testers .float{display:none}
+body.is-testers #testers-ok{display:block}
+.tform{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin:26px 0;display:grid;gap:14px;box-shadow:var(--shadow)}
+.tform label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tform label span{color:var(--rose)}
+.tform input,.tform textarea{display:block;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.tform input:focus,.tform textarea:focus{outline:2px solid var(--rose-l);border-color:transparent}
+.tform textarea{min-height:80px;resize:vertical}
+.tform .btn{width:100%;margin-top:6px}
+.tform .err{display:none;color:var(--rose2);font-size:14px}
+.tform.sending .btn{opacity:.6;pointer-events:none}
+.tdone{display:none}
+#testers-ok.done .tform,#testers-ok.done .tintro{display:none}
+#testers-ok.done .tdone{display:block}
 </style>
 </head>
 <body>
@@ -412,6 +427,30 @@ body.is-success #success{display:block}
   </div>
 </section>
 
+<section id="testers-ok">
+  <div class="wrap ok">
+    <div class="mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Тестери оплачено</h1>
+    <p class="lead tintro">Дякуємо! Залиш, будь ласка, дані для доставки, щоб ми відправили тобі тестери засобів від Ольги.</p>
+    <form class="tform" id="tform" novalidate>
+      <label>Ім'я та прізвище <span>*</span><input name="name" autocomplete="name" required></label>
+      <label>Телефон <span>*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" required></label>
+      <label>Місто <span>*</span><input name="city" autocomplete="address-level2" required></label>
+      <label>Відділення або поштомат Нової пошти <span>*</span><input name="np" placeholder="Наприклад: відділення №12" required></label>
+      <label>Telegram або Instagram<input name="contact" placeholder="@нік"></label>
+      <label>Коментар<textarea name="comment"></textarea></label>
+      <div class="err" id="terr">Заповни, будь ласка, всі поля з зірочкою.</div>
+      <button class="btn" type="submit">Відправити дані для доставки</button>
+    </form>
+    <div class="tdone">
+      <p class="lead" style="margin:10px 0 26px">Дані отримали. Відправимо тестери Новою поштою і напишемо тобі.</p>
+      <p class="lead" style="margin-bottom:22px">Якщо ти ще не в боті марафону, переходь:</p>
+      <a href="https://t.me/kodtvoeikrasu_bot" class="btn" target="_blank" rel="noopener" data-cta="testers-bot">Перейти в бот</a>
+    </div>
+    <p style="margin-top:20px"><a href="/" style="color:var(--ink2);font-size:15px">Повернутися на сторінку марафону</a></p>
+  </div>
+</section>
+
 <div class="float" id="float">
   <div class="t"><b>Старт</b>15 грудня</div>
   <a href="#pay" class="btn js-float" data-cta="floating">Хочу на марафон</a>
@@ -422,6 +461,8 @@ body.is-success #success{display:block}
 const META_PIXEL_ID = "";  // ID пікселя Meta (лише цифри)
 const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // WayForPay; після оплати веде в бот
 const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot";
+const SHEET_URL    = "";  // адреса веб-застосунку Google Apps Script (таблиця «Тестери - марафон краси»)
+const BACKUP_TG    = "https://t.me/Maria_DovhaiukSemeniuk";  // куди писати, якщо таблиця не відповідає
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
 const TESTERS_TEXT = "";  // або текст з реквізитами для оплати тестерів, показується під кнопкою
 const START = new Date("2026-12-15T00:00:00+02:00");
@@ -436,7 +477,11 @@ document.querySelectorAll(".js-pay").forEach(b=>b.addEventListener("click",e=>{p
 document.querySelectorAll(".js-testers").forEach(b=>b.addEventListener("click",e=>{px("AddToCart",{value:300,currency:"UAH",content_name:"Тестери"});if(TESTERS_URL)return;e.preventDefault();const w=document.getElementById("testersInfo");w.textContent=TESTERS_TEXT||"Посилання на оплату тестерів додати.";w.classList.add("on")}));
 const tg=document.querySelector(".js-tg");tg.href=TELEGRAM_URL;tg.target="_blank";tg.rel="noopener";
 const fb=document.querySelector(".js-float"),ft=document.querySelector(".float .t");
-const ON_SUCCESS_PAGE=/\/success/.test(location.pathname)||new URLSearchParams(location.search).has("success");
+const QS=new URLSearchParams(location.search);
+const ON_TESTERS_PAGE=/\/testers/.test(location.pathname)||QS.has("testers");
+const ON_SUCCESS_PAGE=!ON_TESTERS_PAGE&&(/\/success/.test(location.pathname)||QS.has("success"));
+if(ON_TESTERS_PAGE){document.body.classList.add("is-testers");px("Purchase",{value:300,currency:"UAH",content_name:"Тестери"})}
+else if(ON_SUCCESS_PAGE){px("Purchase",{value:350,currency:"UAH",content_name:"Марафон краси"})}
 function route(){const ok=ON_SUCCESS_PAGE||location.hash==="#success";document.body.classList.toggle("is-success",ok);
  if(ok){fb.textContent="Перейти в бот";fb.href=TELEGRAM_URL;ft.innerHTML="<b>Ти в марафоні</b>доступ у боті";window.scrollTo(0,0)}
  else{fb.textContent="Хочу на марафон";fb.href="#pay";ft.innerHTML="<b>Старт</b>15 грудня"}}
@@ -453,6 +498,21 @@ tick();
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const s=document.querySelector(".snow");
  for(let i=0;i<22;i++){const f=document.createElement("i");const z=3+Math.random()*5;
  f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;s.appendChild(f)}}
+
+/* testers delivery form */
+(function(){const f=document.getElementById("tform");if(!f)return;const err=document.getElementById("terr");
+f.addEventListener("submit",async e=>{e.preventDefault();
+ const d=Object.fromEntries(new FormData(f).entries());
+ for(const k of ["name","phone","city","np"]){if(!String(d[k]||"").trim()){err.textContent="Заповни, будь ласка, всі поля з зірочкою.";err.style.display="block";f.querySelector('[name="'+k+'"]').focus();return}}
+ if(String(d.phone).replace(/\D/g,"").length<10){err.textContent="Перевір номер телефону.";err.style.display="block";return}
+ err.style.display="none";f.classList.add("sending");
+ d.date=new Date().toLocaleString("uk-UA",{timeZone:"Europe/Kyiv"});
+ let ok=false;
+ if(SHEET_URL){try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});ok=true}catch(x){}}
+ f.classList.remove("sending");
+ if(ok){document.getElementById("testers-ok").classList.add("done");px("Lead",{content_name:"Дані доставки тестерів"});window.scrollTo(0,0)}
+ else{err.innerHTML='Не вдалося надіслати. Напиши, будь ласка, ці дані в <a href="'+BACKUP_TG+'" target="_blank" rel="noopener" style="color:inherit">Telegram</a>.';err.style.display="block"}
+});})();
 </script>
 </body>
 </html>
