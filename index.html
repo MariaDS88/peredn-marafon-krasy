@@ -72,7 +72,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:640px}
 .hero-text{padding:clamp(44px,6vw,80px) 40px clamp(44px,6vw,80px) max(16px,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.hero h1{font-size:clamp(42px,5.8vw,74px);line-height:1.02;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin-bottom:20px}
+.boosts{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;max-width:52ch}
+.boosts li{display:flex;align-items:flex-start;gap:12px;font-size:16.5px;line-height:1.45;color:var(--ink)}
+.boosts svg{width:20px;height:20px;flex:none;margin-top:2px;stroke:var(--rose);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero h1 em{font-style:normal;color:var(--rose)}
 .hero .tag{font-family:"Prata",Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.35;margin-bottom:14px}
 .hero .lead{max-width:46ch;margin-bottom:26px}
@@ -269,9 +272,13 @@ body.is-testers #testers-ok{display:block}
         <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Старт 15 грудня</span>
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2 9.5 4.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>5 днів онлайн</span>
       </div>
-      <h1>Передноворічний марафон <em>краси</em></h1>
-      <p class="tag">Краса і догляд зсередини. 5 днів усвідомленого догляду за собою.</p>
-      <p class="lead">Зустрінь свята з власною системою догляду. За 5 днів ти розберешся, як доглядати за шкірою обличчя і тіла, і дізнаєшся, як підтримати красу зсередини.</p>
+      <h1>За 5 днів зрозумій, <em>який догляд підходить</em> саме твоїй шкірі від б'юті-експертки з 20-річним досвідом</h1>
+      <ul class="boosts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Перестанеш купувати засоби навмання і переплачувати за зайве</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Дізнаєшся, що додати до базового догляду і в якому порядку наносити</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Усе можна робити вдома, без салонних процедур</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Почнеш застосовувати вже першого дня</span></li>
+      </ul>
       <div class="price-row">
         <a href="#pay" class="btn" data-cta="hero">Хочу на марафон</a>
       </div>
