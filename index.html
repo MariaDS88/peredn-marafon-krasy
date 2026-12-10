@@ -321,7 +321,7 @@ body.is-success #success{display:block}
         <h2>Тестери засобів від Ольги</h2>
         <p>Якщо хочеш спробувати щось нове у своєму догляді, рекомендуємо придбати тестери засобів, які рекомендує Ольга.</p>
         <span class="note"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.5;flex:none"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Тестери - 300 грн, оплачуються окремо від участі</span>
-        <a href="#" class="btn js-testers" data-cta="testers" style="align-self:flex-start;margin-top:20px">Замовити тестери за 300 грн</a>
+        <a href="https://secure.wayforpay.com/button/b0a694d60c2f8" class="btn js-testers" data-cta="testers" style="align-self:flex-start;margin-top:20px">Замовити тестери за 300 грн</a>
         <div class="pay-warn" id="testersInfo" role="status" style="max-width:420px"></div>
       </div>
     </div>
@@ -362,7 +362,7 @@ body.is-success #success{display:block}
         <div class="lbl">Вартість участі</div>
         <div class="amount">350 <span>грн</span></div>
         <div class="start">Старт 15 грудня</div>
-        <a href="#pay" class="btn js-pay" data-cta="pay">Оплатити 350 грн</a>
+        <a href="https://secure.wayforpay.com/button/bfa0b26918ace" class="btn js-pay" data-cta="pay">Оплатити 350 грн</a>
         <small>Після успішної оплати ти отримаєш інформацію про подальші кроки для участі в марафоні.</small>
         <div class="pay-warn" role="status">Оплату ще не підключено. Посилання на платіжний сервіс додати.</div>
       </div>
@@ -419,16 +419,21 @@ body.is-success #success{display:block}
 
 <script>
 /* ===== НАЛАШТУВАННЯ ===== */
+const META_PIXEL_ID = "";  // ID пікселя Meta (лише цифри)
 const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // WayForPay; після оплати веде в бот
 const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot";
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
 const TESTERS_TEXT = "";  // або текст з реквізитами для оплати тестерів, показується під кнопкою
 const START = new Date("2026-12-15T00:00:00+02:00");
 /* ======================== */
+/* Meta Pixel */
+if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL_ID);fbq('track','PageView');}
+function px(ev,params){try{if(window.fbq)fbq('track',ev,params)}catch(e){}}
 function track(n){try{(window.dataLayer=window.dataLayer||[]).push({event:"cta_click",cta:n})}catch(e){}}
 document.querySelectorAll("[data-cta]").forEach(el=>el.addEventListener("click",()=>track(el.dataset.cta)));
-document.querySelectorAll(".js-pay").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();if(PAYMENT_URL)location.href=PAYMENT_URL;else document.querySelector(".pay-warn").classList.add("on")}));
-document.querySelectorAll(".js-testers").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();if(TESTERS_URL){location.href=TESTERS_URL;return}const w=document.getElementById("testersInfo");w.textContent=TESTERS_TEXT||"Посилання на оплату тестерів додати.";w.classList.add("on")}));
+document.querySelectorAll('a[href="#pay"]').forEach(el=>el.addEventListener("click",()=>px("ViewContent",{content_name:"Блок оплати"})));
+document.querySelectorAll(".js-pay").forEach(b=>b.addEventListener("click",e=>{px("InitiateCheckout",{value:350,currency:"UAH",content_name:"Марафон краси"});if(PAYMENT_URL)return;e.preventDefault();document.querySelector(".pay-warn").classList.add("on")}));
+document.querySelectorAll(".js-testers").forEach(b=>b.addEventListener("click",e=>{px("AddToCart",{value:300,currency:"UAH",content_name:"Тестери"});if(TESTERS_URL)return;e.preventDefault();const w=document.getElementById("testersInfo");w.textContent=TESTERS_TEXT||"Посилання на оплату тестерів додати.";w.classList.add("on")}));
 const tg=document.querySelector(".js-tg");tg.href=TELEGRAM_URL;tg.target="_blank";tg.rel="noopener";
 const fb=document.querySelector(".js-float"),ft=document.querySelector(".float .t");
 const ON_SUCCESS_PAGE=/\/success/.test(location.pathname)||new URLSearchParams(location.search).has("success");
