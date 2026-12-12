@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Передноворічний марафон краси</title>
-<meta name="description" content="Передноворічний марафон краси: краса і догляд зсередини. 5 днів усвідомленого догляду за собою з Ольгою Гончарук і нутриціологом Марією Довгаюк-Семенюк. Старт 15 грудня.">
+<meta name="description" content="Безкоштовний передноворічний марафон краси. 5 днів догляду за обличчям і тілом з Ольгою Гончарук і нутриціологом Марією Довгаюк-Семенюк. Старт 15 грудня.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,6 +86,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .countdown div{min-width:68px;padding:10px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
 .countdown b{display:block;font-family:"Prata",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1}
 .countdown span{font-size:11px;color:var(--ink2)}
+.price-row{row-gap:12px}
+.bot-note{flex-basis:100%;margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2);max-width:46ch}
+.chip-free{background:var(--pink2);border-color:var(--rose)}
 .cd-label{font-size:13px;color:var(--ink2);margin-top:26px}
 .cd-label + .countdown{margin-top:8px}
 .hero-img{position:relative}
@@ -271,9 +274,9 @@ body{padding-bottom:0!important}
   <div class="wrap">
     <a href="#" class="logo" data-home><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2 9.5 4.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>Марафон краси</a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#program">Програма</a><a href="#experts">Експерти</a><a href="#testers">Тестери</a><a href="#faq">Питання</a>
+      <a href="#program">Програма</a><a href="#experts">Експерти</a><a href="#testers">Тестери</a>
     </nav>
-    <a href="#pay" class="btn sm" data-cta="header">Хочу на марафон</a>
+    <a href="https://t.me/kodtvoeikrasu_bot" class="btn sm js-bot" target="_blank" rel="noopener" data-cta="header">Взяти участь</a>
   </div>
 </header>
 
@@ -284,16 +287,17 @@ body{padding-bottom:0!important}
       <div class="chips">
         <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Старт 15 грудня</span>
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2 9.5 4.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>5 днів онлайн</span>
+        <span class="chip chip-free"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Безкоштовно</span>
       </div>
       <h1>За 5 днів зрозумій, <em>який догляд підходить</em> саме твоїй шкірі від б'юті-експертки з 20-річним досвідом</h1>
       <ul class="boosts">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Перестанеш купувати засоби навмання і переплачувати за зайве</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Дізнаєшся, що додати до базового догляду і в якому порядку наносити</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Усе можна робити вдома, без салонних процедур</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Почнеш застосовувати вже першого дня</span></li>
-      </ul>
+              </ul>
       <div class="price-row">
-        <a href="#pay" class="btn" data-cta="hero">Хочу на марафон</a>
+        <a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="hero">Взяти участь безкоштовно</a>
+        <p class="bot-note">Відкриється Telegram-бот марафону. Натисни в ньому «Старт», і він надішле все для участі.</p>
       </div>
       <div class="cd-label" id="cdLabel">До старту марафону</div>
       <div class="countdown" id="cd" aria-live="polite">
@@ -310,20 +314,6 @@ body{padding-bottom:0!important}
   </div>
 </section>
 
-<section id="forwhom">
-  <div class="wrap">
-    <h2>Цей марафон для тебе, якщо ти хочеш…</h2>
-    <div class="cards6">
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="6.5" ry="8"/><path d="M9.5 10h.01M14.5 10h.01M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/></svg></span>Розібратися, який догляд справді потрібен твоїй шкірі</div>
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M7 7h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg></span>Знати, які засоби додати до базового догляду і як їх поєднувати</div>
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 5.5 6.5 8.8 6.5 12a6.5 6.5 0 0 1-13 0C5.5 11.8 8 8.5 12 3z"/></svg></span>Дати шкірі перезавантаження і більше зволоження взимку</div>
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span>Доглядати за тілом із задоволенням, а не через силу</div>
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></span>Зрозуміти, як харчування і вода впливають на шкіру</div>
-      <div class="wcard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg></span>Приділити собі увагу перед святами</div>
-    </div>
-  </div>
-</section>
-
 <section class="program" id="program">
   <div class="wrap">
     <h2>Програма на 5 днів</h2>
@@ -334,7 +324,7 @@ body{padding-bottom:0!important}
       <article class="day"><figure><img src="img/photo-05.jpg" loading="lazy" decoding="async" alt=""><span class="dnum">день <b>4</b></span></figure><div class="b"><h3>Догляд за тілом</h3><p>Як доглядати за шкірою тіла і перетворити це на приємний ритуал.</p><div class="who"><img src="img/photo-01.jpg" loading="lazy" decoding="async" alt=""><span><b>Ольга Гончарук</b>beauty-експертка</span></div></div></article>
       <article class="day inside"><figure><img src="img/photo-06.jpg" loading="lazy" decoding="async" alt=""><span class="dnum">день <b>5</b></span></figure><div class="b"><h3>Краса зсередини</h3><p>Як харчування і вода впливають на шкіру та самопочуття. Прості кроки без дієт і заборон.</p><div class="who"><img src="img/photo-07.jpg" loading="lazy" decoding="async" alt=""><span><b>Марія Довгаюк-Семенюк</b>к.б.н., нутриціолог</span></div></div></article>
     </div>
-    <div class="mid-cta"><a href="#pay" class="btn" data-cta="program">Хочу на марафон</a></div>
+    <div class="mid-cta"><a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="program">Взяти участь безкоштовно</a></div>
   </div>
 </section>
 
@@ -354,52 +344,10 @@ body{padding-bottom:0!important}
       <figure><img src="img/photo-08.jpg" loading="lazy" decoding="async" alt="Тестери засобів для догляду"></figure>
       <div class="b">
         <h2>Тестери засобів від Ольги</h2>
-        <p>Якщо хочеш спробувати щось нове у своєму догляді, рекомендуємо придбати тестери засобів, які рекомендує Ольга.</p>
-        <span class="note"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.5;flex:none"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Тестери - 300 грн, оплачуються окремо від участі</span>
+        <p>Марафон безкоштовний, а тестери - за бажанням. З ними ти пройдеш догляд разом з Ольгою на тих самих засобах і зробиш детокс шкіри. Можна доглядати і своїми засобами.</p>
+        <span class="note"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.5;flex:none"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Набір тестерів - 300 грн, доставка Новою поштою</span>
         <a href="https://secure.wayforpay.com/button/b0a694d60c2f8" class="btn js-testers" data-cta="testers" style="align-self:flex-start;margin-top:20px">Замовити тестери за 300 грн</a>
         <div class="pay-warn" id="testersInfo" role="status" style="max-width:420px"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="results" style="padding-top:0">
-  <div class="wrap">
-    <div class="res-card">
-      <h2>Що ти забереш із собою після 5 днів</h2>
-      <div class="res">
-        <div><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="6.5" ry="8"/><path d="M9.5 10h.01M14.5 10h.01M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/></svg></span>Розуміння, як свідомо і правильно дбати про шкіру відповідно до її типу</div>
-        <div><span class="ico"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M7 7h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg></span>Розуміння, які засоби додати і як їх поєднувати</div>
-        <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 5.5 6.5 8.8 6.5 12a6.5 6.5 0 0 1-13 0C5.5 11.8 8 8.5 12 3z"/></svg></span>Пройдеш детокс шкіри (якщо замовиш набір тестерів)</div>
-        <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span>Свій ритуал догляду за тілом</div>
-        <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></span>Прості кроки в харчуванні для краси зсередини</div>
-        <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg></span>Відчуття, що ти подбала про себе перед святами</div>
-      </div>
-      <p class="disc">Марафон дає знання і практичні кроки. Він не є лікуванням і не обіцяє миттєвих змін зовнішності.</p>
-    </div>
-  </div>
-</section>
-
-<section id="pay" style="padding-top:0">
-  <div class="wrap">
-    <div class="pay">
-      <div>
-        <h2>Подаруй собі 5 днів турботи</h2>
-        <p class="lead">Краса і догляд зсередини перед Новим роком.</p>
-        <ul class="incl">
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 днів марафону</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Догляд за обличчям і тілом від Ольги Гончарук</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Краса зсередини від нутриціолога</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>За бажанням - тестери засобів марафону за 300 грн</li>
-        </ul>
-      </div>
-      <div class="pbox">
-        <div class="lbl">Вартість участі</div>
-        <div class="amount">350 <span>грн</span></div>
-        <div class="start">Старт 15 грудня</div>
-        <a href="https://secure.wayforpay.com/button/bfa0b26918ace" class="btn js-pay" data-cta="pay">Оплатити 350 грн</a>
-        <small>Після успішної оплати ти отримаєш інформацію про подальші кроки для участі в марафоні.</small>
-        <div class="pay-warn" role="status">Оплату ще не підключено. Посилання на платіжний сервіс додати.</div>
       </div>
     </div>
   </div>
@@ -409,11 +357,9 @@ body{padding-bottom:0!important}
   <div class="wrap">
     <h2>Часті запитання</h2>
     <div class="faq-list">
-      <details><summary>Коли старт?</summary><p>Марафон стартує 15 грудня.</p></details>
-      <details><summary>Що входить у програму?</summary><p>5 тематичних днів: основний догляд за шкірою обличчя, додатковий догляд за обличчям, детокс шкіри і додаткове зволоження, догляд за тілом, краса зсередини.</p></details>
-      <details><summary>Хто проводить марафон?</summary><p>Перші 4 дні веде Ольга Гончарук, beauty-експертка з 20-річним досвідом і засновниця бренду косметики Avangard Professional. П'ятий день веде Марія Довгаюк-Семенюк, кандидат біологічних наук, нутриціолог, член Асоціації нутриціологів України.</p></details>
-      <details><summary>Чи входять тестери у вартість?</summary><p>Ні, тестери оплачуються окремо - 300 грн додатково до участі. Радимо замовити саме їх, щоб проходити догляд разом з Ольгою на тих засобах, які ми розбираємо на марафоні. Але можна користуватися і своїми засобами.</p></details>
-      <details><summary>Як я отримаю інформацію про участь?</summary><p>Після оплати ти перейдеш у Telegram-бот @kodtvoeikrasu_bot, де буде вся інформація про участь.</p></details>
+      <details><summary>Скільки коштує участь?</summary><p>Участь безкоштовна. За бажанням можна окремо замовити набір тестерів засобів за 300 грн.</p></details>
+      <details><summary>Як приєднатися?</summary><p>Натисни «Взяти участь безкоштовно». Відкриється Telegram-бот @kodtvoeikrasu_bot. Натисни в ньому «Старт», і бот надішле всю інформацію про марафон.</p></details>
+      <details><summary>Коли старт?</summary><p>Марафон стартує 15 грудня і триває 5 днів.</p></details>
     </div>
   </div>
 </section>
@@ -427,8 +373,8 @@ body{padding-bottom:0!important}
     </div>
     <div>
       <h2>Зустрінь Новий рік з турботою про себе</h2>
-      <p class="lead">Почни 15 грудня: догляд за обличчям і тілом, детокс, зволоження і краса зсередини.</p>
-      <a href="#pay" class="btn" data-cta="final">Приєднатися до марафону</a>
+      <p class="lead">Старт 15 грудня. Участь безкоштовна, усе для участі буде в Telegram-боті.</p>
+      <a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="final">Взяти участь безкоштовно</a>
     </div>
   </div>
 </section>
@@ -471,15 +417,11 @@ body{padding-bottom:0!important}
   </div>
 </section>
 
-<div class="float hide" id="float">
-  <div class="t"><b>Старт</b>15 грудня</div>
-  <a href="#pay" class="btn js-float" data-cta="floating">Хочу на марафон</a>
-</div>
 
 <script>
 /* ===== НАЛАШТУВАННЯ ===== */
 const META_PIXEL_ID = "1709688100879323";  // ID пікселя Meta (лише цифри)
-const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // WayForPay; після оплати веде в бот
+const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // стара оплата участі 350 грн, зараз на сторінці не використовується (участь безкоштовна)
 const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot";
 const SHEET_URL    = "https://script.google.com/macros/s/AKfycbzc_Rc8uOOILTej5Mbt8Ytgh3L1ll0sxmRKhwn4PlLtG6Q-8_KV9qUezZke6nKOnaSB/exec";  // адреса веб-застосунку Google Apps Script (таблиця «Тестери - марафон краси»)
 const BACKUP_TG    = "https://t.me/Maria_DovhaiukSemeniuk";  // куди писати, якщо таблиця не відповідає
@@ -495,20 +437,15 @@ if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]
 function px(ev,params){try{if(window.fbq)fbq('track',ev,params)}catch(e){}}
 function track(n){try{(window.dataLayer=window.dataLayer||[]).push({event:"cta_click",cta:n})}catch(e){}}
 document.querySelectorAll("[data-cta]").forEach(el=>el.addEventListener("click",()=>track(el.dataset.cta)));
-document.querySelectorAll('a[href="#pay"]').forEach(el=>el.addEventListener("click",()=>px("ViewContent",{content_name:"Блок оплати"})));
-document.querySelectorAll(".js-pay").forEach(b=>b.addEventListener("click",e=>{px("InitiateCheckout",{value:350,currency:"UAH",content_name:"Марафон краси"});if(PAYMENT_URL)return;e.preventDefault();document.querySelector(".pay-warn").classList.add("on")}));
+document.querySelectorAll(".js-bot").forEach(b=>{b.href=TELEGRAM_URL;b.addEventListener("click",()=>px("Lead",{content_name:"Безкоштовна участь: перехід у бот"}))});
 document.querySelectorAll(".js-testers").forEach(b=>b.addEventListener("click",e=>{px("AddToCart",{value:300,currency:"UAH",content_name:"Тестери"});if(TESTERS_URL)return;e.preventDefault();const w=document.getElementById("testersInfo");w.textContent=TESTERS_TEXT||"Посилання на оплату тестерів додати.";w.classList.add("on")}));
 const tg=document.querySelector(".js-tg");tg.href=TELEGRAM_URL;tg.target="_blank";tg.rel="noopener";
-const fb=document.querySelector(".js-float"),ft=document.querySelector(".float .t");
 const QS=new URLSearchParams(location.search);
 const ON_TESTERS_PAGE=/\/testers/.test(location.pathname)||QS.has("testers");
 const ON_SUCCESS_PAGE=!ON_TESTERS_PAGE&&(/\/success/.test(location.pathname)||QS.has("success"));
 if(ON_TESTERS_PAGE){document.body.classList.add("is-testers");px("Purchase",{value:300,currency:"UAH",content_name:"Тестери"})}
 else if(ON_SUCCESS_PAGE){px("Purchase",{value:350,currency:"UAH",content_name:"Марафон краси"})}
-function route(){const ok=ON_SUCCESS_PAGE||location.hash==="#success";document.body.classList.toggle("is-success",ok);
- if(ok){fb.textContent="Перейти в бот";fb.href=TELEGRAM_URL;ft.innerHTML="<b>Ти в марафоні</b>доступ у боті";window.scrollTo(0,0)}
- else{fb.textContent="Хочу на марафон";fb.href="#pay";ft.innerHTML="<b>Старт</b>15 грудня"}}
-fb.addEventListener("click",e=>{if(document.body.classList.contains("is-success")){e.preventDefault();window.open(TELEGRAM_URL,"_blank","noopener")}});
+function route(){const ok=ON_SUCCESS_PAGE||location.hash==="#success";document.body.classList.toggle("is-success",ok);if(ok)window.scrollTo(0,0)}
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(ON_SUCCESS_PAGE){location.href="/";return}history.replaceState(null,"",location.pathname+location.search);route();window.scrollTo(0,0)}));
 window.addEventListener("hashchange",route);route();
 /* countdown */
@@ -537,13 +474,6 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  else{err.innerHTML='Не вдалося надіслати. Напиши, будь ласка, ці дані в <a href="'+BACKUP_TG+'" target="_blank" rel="noopener" style="color:inherit">Telegram</a>.';err.style.display="block"}
 });})();
 
-/* floating button: show after first screen, hide near pay block and footer */
-(function(){const fl=document.getElementById("float"),hero=document.querySelector(".hero"),pay=document.getElementById("pay"),foot=document.querySelector("footer");
-function upd(){if(document.body.classList.contains("is-success")){fl.classList.remove("hide");return}
- const vh=innerHeight,past=hero.getBoundingClientRect().bottom<vh*0.35;
- const near=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.top<vh&&r.bottom>0};
- fl.classList.toggle("hide",!past||near(pay)||near(foot))}
-addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);addEventListener("hashchange",()=>setTimeout(upd,50));upd();})();
 </script>
 </body>
 </html>
