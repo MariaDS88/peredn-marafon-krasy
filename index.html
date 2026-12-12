@@ -276,7 +276,7 @@ body{padding-bottom:0!important}
     <nav class="nav" aria-label="Розділи">
       <a href="#program">Програма</a><a href="#experts">Експерти</a><a href="#testers">Тестери</a>
     </nav>
-    <a href="https://t.me/kodtvoeikrasu_bot" class="btn sm js-bot" target="_blank" rel="noopener" data-cta="header">Взяти участь</a>
+    <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn sm js-bot" target="_blank" rel="noopener" data-cta="header">Взяти участь</a>
   </div>
 </header>
 
@@ -296,7 +296,7 @@ body{padding-bottom:0!important}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Усе можна робити вдома, без салонних процедур</span></li>
               </ul>
       <div class="price-row">
-        <a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="hero">Взяти участь безкоштовно</a>
+        <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn js-bot" target="_blank" rel="noopener" data-cta="hero">Взяти участь безкоштовно</a>
         <p class="bot-note">Відкриється Telegram-бот марафону. Натисни в ньому «Старт», і він надішле все для участі.</p>
       </div>
       <div class="cd-label" id="cdLabel">До старту марафону</div>
@@ -324,7 +324,7 @@ body{padding-bottom:0!important}
       <article class="day"><figure><img src="img/photo-05.jpg" loading="lazy" decoding="async" alt=""><span class="dnum">день <b>4</b></span></figure><div class="b"><h3>Догляд за тілом</h3><p>Як доглядати за шкірою тіла і перетворити це на приємний ритуал.</p><div class="who"><img src="img/photo-01.jpg" loading="lazy" decoding="async" alt=""><span><b>Ольга Гончарук</b>beauty-експертка</span></div></div></article>
       <article class="day inside"><figure><img src="img/photo-06.jpg" loading="lazy" decoding="async" alt=""><span class="dnum">день <b>5</b></span></figure><div class="b"><h3>Краса зсередини</h3><p>Як харчування і вода впливають на шкіру та самопочуття. Прості кроки без дієт і заборон.</p><div class="who"><img src="img/photo-07.jpg" loading="lazy" decoding="async" alt=""><span><b>Марія Довгаюк-Семенюк</b>к.б.н., нутриціолог</span></div></div></article>
     </div>
-    <div class="mid-cta"><a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="program">Взяти участь безкоштовно</a></div>
+    <div class="mid-cta"><a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn js-bot" target="_blank" rel="noopener" data-cta="program">Взяти участь безкоштовно</a></div>
   </div>
 </section>
 
@@ -374,7 +374,7 @@ body{padding-bottom:0!important}
     <div>
       <h2>Зустрінь Новий рік з турботою про себе</h2>
       <p class="lead">Старт 15 грудня. Участь безкоштовна, усе для участі буде в Telegram-боті.</p>
-      <a href="https://t.me/kodtvoeikrasu_bot" class="btn js-bot" target="_blank" rel="noopener" data-cta="final">Взяти участь безкоштовно</a>
+      <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn js-bot" target="_blank" rel="noopener" data-cta="final">Взяти участь безкоштовно</a>
     </div>
   </div>
 </section>
@@ -411,7 +411,7 @@ body{padding-bottom:0!important}
     <div class="tdone">
       <p class="lead" style="margin:10px 0 26px">Дані отримали. Відправимо тестери Новою поштою і напишемо тобі.</p>
       <p class="lead" style="margin-bottom:22px">Якщо ти ще не в боті марафону, переходь:</p>
-      <a href="https://t.me/kodtvoeikrasu_bot" class="btn" target="_blank" rel="noopener" data-cta="testers-bot">Перейти в бот</a>
+      <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn" target="_blank" rel="noopener" data-cta="testers-bot">Перейти в бот</a>
     </div>
     <p style="margin-top:20px"><a href="/" style="color:var(--ink2);font-size:15px">Повернутися на сторінку марафону</a></p>
   </div>
@@ -422,7 +422,7 @@ body{padding-bottom:0!important}
 /* ===== НАЛАШТУВАННЯ ===== */
 const META_PIXEL_ID = "1709688100879323";  // ID пікселя Meta (лише цифри)
 const PAYMENT_URL  = "https://secure.wayforpay.com/button/bfa0b26918ace";  // стара оплата участі 350 грн, зараз на сторінці не використовується (участь безкоштовна)
-const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot";
+const TELEGRAM_URL = "https://t.me/kodtvoeikrasu_bot?start=marathon";
 const SHEET_URL    = "https://script.google.com/macros/s/AKfycbzc_Rc8uOOILTej5Mbt8Ytgh3L1ll0sxmRKhwn4PlLtG6Q-8_KV9qUezZke6nKOnaSB/exec";  // адреса веб-застосунку Google Apps Script (таблиця «Тестери - марафон краси»)
 const BACKUP_TG    = "https://t.me/Maria_DovhaiukSemeniuk";  // куди писати, якщо таблиця не відповідає
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
@@ -474,6 +474,15 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  else{err.innerHTML='Не вдалося надіслати. Напиши, будь ласка, ці дані в <a href="'+BACKUP_TG+'" target="_blank" rel="noopener" style="color:inherit">Telegram</a>.';err.style.display="block"}
 });})();
 
+
+/* bot links: open Telegram app straight on the bot with Start */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href*="t.me/kodtvoeikrasu_bot"]');if(!a)return;
+ const u=new URL(a.href,location.href),start=u.searchParams.get("start")||"marathon";
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);if(!mobile)return;
+ e.preventDefault();
+ const t0=Date.now();location.href="tg://resolve?domain=kodtvoeikrasu_bot&start="+encodeURIComponent(start);
+ setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href=u.href},1500);
+},true);
 </script>
 </body>
 </html>
