@@ -265,6 +265,27 @@ body.is-testers #testers-ok{display:block}
 /* floating button disabled */
 .float{display:none!important}
 body{padding-bottom:0!important}
+
+/* choice modal */
+.cm{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(40,25,20,.45);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.cm.on{display:flex}
+@media (min-width:600px){.cm{align-items:center}}
+.cm-box{position:relative;width:100%;max-width:440px;max-height:100%;overflow:auto;background:var(--card);border-radius:26px;padding:28px 22px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);animation:cmIn .25s ease}
+@keyframes cmIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.cm-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--pink2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.cm h3{font-size:24px;margin:0 30px 6px 0}
+.cm .cm-sub{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.cm .btn{width:100%}
+.cm-or{display:flex;align-items:center;gap:12px;color:var(--ink2);font-size:13px;margin:18px 0 14px}
+.cm-or::before,.cm-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cm form{display:grid;gap:10px}
+.cm input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.cm input:focus{outline:2px solid var(--rose-l);border-color:transparent}
+.cm .btn.ghost{background:transparent;color:var(--rose2);border:1.5px solid var(--rose-l);box-shadow:none}
+.cm-err{display:none;color:var(--rose2);font-size:14px}
+.cm-done{display:none;text-align:center;padding:10px 0}
+.cm.done .cm-main{display:none}.cm.done .cm-done{display:block}
+.cm form.sending .btn{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -418,6 +439,29 @@ body{padding-bottom:0!important}
 </section>
 
 
+<div class="cm" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="cm-box">
+    <button class="cm-x" type="button" aria-label="Закрити" data-cm-close>&times;</button>
+    <div class="cm-main">
+      <h3 id="cmTitle">Як тобі зручніше?</h3>
+      <p class="cm-sub">Обери один із двох способів.</p>
+      <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn" id="cmBot" target="_blank" rel="noopener">Перейти в Telegram-бот</a>
+      <div class="cm-or">або</div>
+      <form id="cmForm" novalidate>
+        <input name="name" placeholder="Твоє ім'я" autocomplete="given-name" required>
+        <input name="phone" type="tel" inputmode="tel" placeholder="Телефон, +380" autocomplete="tel" required>
+        <div class="cm-err" id="cmErr"></div>
+        <button class="btn ghost" type="submit">Залишити контакти, ми зв'яжемося</button>
+      </form>
+    </div>
+    <div class="cm-done">
+      <h3 style="margin:0 0 10px">Дякуємо!</h3>
+      <p class="cm-sub">Ми зв'яжемося з тобою найближчим часом.</p>
+      <button class="btn" type="button" data-cm-close>Добре</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== НАЛАШТУВАННЯ ===== */
 const META_PIXEL_ID = "1709688100879323";  // ID пікселя Meta (лише цифри)
@@ -483,6 +527,27 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href*="t.me/ko
  const t0=Date.now();location.href="tg://resolve?domain=kodtvoeikrasu_bot&start="+encodeURIComponent(start);
  setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href=u.href},1500);
 },true);
+
+/* choice modal: bot or leave contacts */
+(function(){const cm=document.getElementById("cm"),f=document.getElementById("cmForm"),er=document.getElementById("cmErr");let last=null;
+function open(){cm.classList.remove("done");cm.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("cmBot").focus(),50)}
+function close(){cm.classList.remove("on");document.body.style.overflow="";if(last)last.focus()}
+window.addEventListener("click",e=>{const a=e.target.closest("a.js-bot");if(!a||a.closest("#cm,#success,#testers-ok"))return;
+ e.preventDefault();e.stopPropagation();last=a;track("choice-open");open()},true);
+cm.addEventListener("click",e=>{if(e.target===cm||e.target.closest("[data-cm-close]"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cm.classList.contains("on"))close()});
+document.getElementById("cmBot").addEventListener("click",()=>{px("Lead",{content_name:"Безкоштовна участь: перехід у бот"});track("choice-bot")});
+f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+ if(!String(d.name||"").trim()){er.textContent="Вкажи, будь ласка, ім'я.";er.style.display="block";return}
+ if(String(d.phone||"").replace(/\D/g,"").length<10){er.textContent="Перевір номер телефону.";er.style.display="block";return}
+ er.style.display="none";f.classList.add("sending");
+ const body={type:"lead",date:new Date().toLocaleString("uk-UA",{timeZone:"Europe/Kyiv"}),name:d.name,phone:d.phone,contact:"",source:"Сайт марафону",
+   city:"",np:"",comment:"ЗАЯВКА: зв'язатися щодо марафону"};
+ let ok=false;if(SHEET_URL){try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});ok=true}catch(x){}}
+ f.classList.remove("sending");
+ if(ok){cm.classList.add("done");f.reset();px("Lead",{content_name:"Заявка: ім'я і телефон"});track("choice-form")}
+ else{er.innerHTML='Не вдалося надіслати. Напиши нам у <a href="'+BACKUP_TG+'" target="_blank" rel="noopener" style="color:inherit">Telegram</a>.';er.style.display="block"}
+});})();
 </script>
 </body>
 </html>
