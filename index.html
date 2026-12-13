@@ -444,8 +444,9 @@ body{padding-bottom:0!important}
     <button class="cm-x" type="button" aria-label="Закрити" data-cm-close>&times;</button>
     <div class="cm-main">
       <h3 id="cmTitle">Як тобі зручніше?</h3>
-      <p class="cm-sub">Обери один із двох способів.</p>
+      <p class="cm-sub">Обери, де тобі зручніше.</p>
       <a href="https://t.me/kodtvoeikrasu_bot?start=marathon" class="btn" id="cmBot" target="_blank" rel="noopener">Перейти в Telegram-бот</a>
+      <a href="#" class="btn" id="cmViber" target="_blank" rel="noopener" style="margin-top:10px">Перейти у Viber</a>
       <div class="cm-or">або</div>
       <form id="cmForm" novalidate>
         <input name="name" placeholder="Твоє ім'я" autocomplete="given-name" required>
@@ -472,6 +473,7 @@ const BACKUP_TG    = "https://t.me/Maria_DovhaiukSemeniuk";  // куди пис�
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
 const TESTERS_TEXT = "";  // або текст з реквізитами для оплати тестерів, показується під кнопкою
 const VIEW_URL    = "";  // адреса веб-застосунку Apps Script, який записує в таблицю, хто з бота відкрив лендінг (google-apps-script/views.gs)
+const VIBER_URL   = "https://invite.viber.com/?g2=AQAt24zKZ%2FWMuVebmgEecXsxd59rEpB58jg9DJJZdULi%2FpfPgCYaIilb9POCu1lL";  // Viber-група марафону
 const START = new Date("2026-12-15T00:00:00+02:00");
 /* ======================== */
 /* Meta Pixel */
@@ -542,6 +544,7 @@ window.addEventListener("click",e=>{if(FROM_BOT)return;const a=e.target.closest(
 cm.addEventListener("click",e=>{if(e.target===cm||e.target.closest("[data-cm-close]"))close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cm.classList.contains("on"))close()});
 document.getElementById("cmBot").addEventListener("click",()=>{px("Lead",{content_name:"Безкоштовна участь: перехід у бот"});track("choice-bot")});
+const cmV=document.getElementById("cmViber");cmV.href=VIBER_URL;cmV.addEventListener("click",()=>{px("Lead",{content_name:"Безкоштовна участь: Viber"});track("choice-viber")});
 f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
  if(!String(d.name||"").trim()){er.textContent="Вкажи, будь ласка, ім'я.";er.style.display="block";return}
  if(String(d.phone||"").replace(/\D/g,"").length<10){er.textContent="Перевір номер телефону.";er.style.display="block";return}

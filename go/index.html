@@ -4,61 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Відкриваю бот марафону</title>
+<title>Передноворічний марафон краси</title>
 <style>
-:root{--bg:#F5EDE3;--card:#FFFBF6;--rose:#C85C78;--rose-l:#E28DA2;--ink:#3E2C26;--ink2:#7D6A60;--line:#E4D5C4}
+:root{--bg:#F5EDE3;--card:#FFFBF6;--pink2:#F9EEEC;--rose:#C85C78;--rose2:#B04D68;--rose-l:#E28DA2;--ink:#3E2C26;--ink2:#7D6A60;--line:#E4D5C4}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.box{width:100%;max-width:380px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 24px}
-h1{margin:0 0 10px;font:400 26px/1.25 Georgia,"Times New Roman",serif}
-p{margin:0 0 22px;color:var(--ink2)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:linear-gradient(135deg,var(--rose-l),var(--rose));color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 12px 26px -14px var(--rose)}
-.hint{margin:16px 0 0;font-size:13px;color:var(--ink2)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px 22px 26px;text-align:center}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--pink2);border:1px solid var(--line);font-size:13px;font-weight:600;margin-bottom:14px}
+h1{margin:0 0 8px;font:400 26px/1.25 Georgia,"Times New Roman",serif}
+.sub{margin:0 0 22px;color:var(--ink2);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--rose-l),var(--rose));color:#fff;font:600 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 12px 26px -14px var(--rose)}
+.btn + .btn{margin-top:10px}
+.btn.ghost{background:transparent;color:var(--rose2);border:1.5px solid var(--rose-l);box-shadow:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--ink2);font-size:13px;margin:20px 0 14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+form{display:grid;gap:10px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input:focus{outline:2px solid var(--rose-l);border-color:transparent}
+.err{display:none;color:var(--rose2);font-size:14px;text-align:left}
+form.sending .btn{opacity:.6;pointer-events:none}
+.done{display:none}
+.box.sent .main{display:none}.box.sent .done{display:block}
+.done h1{margin-bottom:10px}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>Передноворічний марафон краси</h1>
-  <p>Відкриваю Telegram-бот. Там натисни «Старт», і він надішле все для участі.</p>
-  <a class="btn" id="go" href="https://t.me/kodtvoeikrasu_bot?start=fb">Відкрити бот</a>
-  <p class="hint">Якщо Telegram не відкрився сам, натисни кнопку вище.</p>
+<div class="box" id="box">
+  <div class="main">
+    <span class="chip">Старт 15 грудня · безкоштовно</span>
+    <h1>Де тобі зручніше отримувати марафон?</h1>
+    <p class="sub">Обери один із способів. Далі все надійде туди.</p>
+
+    <a class="btn" id="tg" href="https://t.me/kodtvoeikrasu_bot?start=fb" data-ch="Telegram">Telegram</a>
+    <a class="btn" id="vb" href="#" data-ch="Viber">Viber</a>
+
+    <div class="or">або</div>
+
+    <form id="f" novalidate>
+      <input name="name" placeholder="Твоє ім'я" autocomplete="given-name" required>
+      <input name="phone" type="tel" inputmode="tel" placeholder="Телефон, +380" autocomplete="tel" required>
+      <div class="err" id="err"></div>
+      <button class="btn ghost" type="submit">Залишити контакти, ми зв'яжемося</button>
+    </form>
+  </div>
+  <div class="done">
+    <h1>Дякуємо!</h1>
+    <p class="sub">Ми зв'яжемося з тобою найближчим часом.</p>
+  </div>
 </div>
 
 <script>
 /* ===== НАЛАШТУВАННЯ ===== */
 const META_PIXEL_ID = "1709688100879323";
 const BOT = "kodtvoeikrasu_bot";
-const WAIT_MS = 700;      // скільки чекати після події, щоб піксель встиг відправити
-const MAX_WAIT_MS = 2500; // найдовше чекання, якщо піксель не завантажився
+const VIBER_URL = "https://invite.viber.com/?g2=AQAt24zKZ%2FWMuVebmgEecXsxd59rEpB58jg9DJJZdULi%2FpfPgCYaIilb9POCu1lL";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzc_Rc8uOOILTej5Mbt8Ytgh3L1ll0sxmRKhwn4PlLtG6Q-8_KV9qUezZke6nKOnaSB/exec";  // та сама таблиця заявок, що й на лендінгу
+const BACKUP_TG = "https://t.me/Maria_DovhaiukSemeniuk";
+const WAIT_MS = 350;      // скільки чекати після кліку, щоб піксель встиг відправити подію
 /* ======================== */
 
 /* Мітка з реклами: ?v=video1 -> старт бота з fb_video1 (лише латиниця, цифри, _ і -) */
 const QS = new URLSearchParams(location.search);
 const v = (QS.get("v") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
 const start = v ? "fb_" + v : "fb";
-const web = "https://t.me/" + BOT + "?start=" + encodeURIComponent(start);
-document.getElementById("go").href = web;
+const TEST = QS.has("test");   // ?test=1: кліки не перекидають нікуди, лише шлють подію
+const webTg = "https://t.me/" + BOT + "?start=" + encodeURIComponent(start);
+document.getElementById("tg").href = webTg;
+document.getElementById("vb").href = VIBER_URL;
 
-let gone = false;
-function go() {
-  if (gone) return; gone = true;
-  if (QS.has("test")) return; // для перевірки: не перекидати
-  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (!mobile) { location.replace(web); return; }
-  const t0 = Date.now();
-  location.href = "tg://resolve?domain=" + BOT + "&start=" + encodeURIComponent(start);
-  setTimeout(function () { if (!document.hidden && Date.now() - t0 < 2500) location.href = web; }, 1500);
-}
-
-/* Meta Pixel: PageView + Lead, потім перехід у бот */
-setTimeout(go, MAX_WAIT_MS);
+/* Meta Pixel: лише PageView при вході. Lead шлемо, коли людина щось обрала. */
 try {
-  !function(f,b,e,u,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=u;t.onload=function(){setTimeout(go,WAIT_MS)};t.onerror=go;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  !function(f,b,e,u,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=u;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq("init", META_PIXEL_ID);
   fbq("track", "PageView");
-  fbq("track", "Lead", { content_name: "Марафон краси: перехід у бот з реклами", content_category: v || "fb" });
-} catch (e) { go(); }
+} catch (e) {}
+function lead(channel) {
+  try { fbq("track", "Lead", { content_name: "Марафон краси: " + channel, content_category: v || "fb" }); } catch (e) {}
+}
+
+/* Telegram і Viber: подія, коротка пауза, перехід */
+function openTelegram() {
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!mobile) { location.href = webTg; return; }
+  const t0 = Date.now();
+  location.href = "tg://resolve?domain=" + BOT + "&start=" + encodeURIComponent(start);
+  setTimeout(function () { if (!document.hidden && Date.now() - t0 < 2500) location.href = webTg; }, 1500);
+}
+function choose(ev, channel, open) {
+  ev.preventDefault();
+  lead(channel);
+  if (TEST) return;
+  setTimeout(open, WAIT_MS);
+}
+document.getElementById("tg").addEventListener("click", function (e) { choose(e, "Telegram", openTelegram); });
+document.getElementById("vb").addEventListener("click", function (e) { choose(e, "Viber", function () { location.href = VIBER_URL; }); });
+
+/* Форма: ім'я і телефон -> таблиця заявок */
+const f = document.getElementById("f"), er = document.getElementById("err");
+f.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f).entries());
+  if (!String(d.name || "").trim()) { er.textContent = "Вкажи, будь ласка, ім'я."; er.style.display = "block"; return; }
+  if (String(d.phone || "").replace(/\D/g, "").length < 10) { er.textContent = "Перевір номер телефону."; er.style.display = "block"; return; }
+  er.style.display = "none"; f.classList.add("sending");
+  const body = { type: "lead", date: new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" }), name: d.name, phone: d.phone, contact: "",
+    source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "ЗАЯВКА: зв'язатися щодо марафону" };
+  let ok = false;
+  if (!TEST) { try { await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }); ok = true; } catch (x) {} }
+  else ok = true;
+  f.classList.remove("sending");
+  if (ok) { lead("Контакти"); f.reset(); document.getElementById("box").classList.add("sent"); }
+  else { er.innerHTML = 'Не вдалося надіслати. Напиши нам у <a href="' + BACKUP_TG + '" style="color:inherit">Telegram</a>.'; er.style.display = "block"; }
+});
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=https://t.me/kodtvoeikrasu_bot?start=fb"></noscript>
+<noscript><p style="text-align:center"><a href="https://t.me/kodtvoeikrasu_bot?start=fb">Відкрити Telegram-бот</a></p></noscript>
 </body>
 </html>
