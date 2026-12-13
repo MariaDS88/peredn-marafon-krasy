@@ -471,6 +471,7 @@ const SHEET_URL    = "https://script.google.com/macros/s/AKfycbzc_Rc8uOOILTej5Mb
 const BACKUP_TG    = "https://t.me/Maria_DovhaiukSemeniuk";  // куди писати, якщо таблиця не відповідає
 const TESTERS_URL  = "https://secure.wayforpay.com/button/b0a694d60c2f8";  // посилання WayForPay на оплату тестерів 300 грн
 const TESTERS_TEXT = "";  // або текст з реквізитами для оплати тестерів, показується під кнопкою
+const VIEW_URL    = "";  // адреса веб-застосунку Apps Script, який записує в таблицю, хто з бота відкрив лендінг (google-apps-script/views.gs)
 const START = new Date("2026-12-15T00:00:00+02:00");
 /* ======================== */
 /* Meta Pixel */
@@ -478,13 +479,17 @@ if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.
 /* Microsoft Clarity */
 const CLARITY_ID = "zr9rsn7ats";
 if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CLARITY_ID)}
-function px(ev,params){try{if(window.fbq)fbq('track',ev,params)}catch(e){}}
+function px(ev,params){try{if(ev==="Lead"&&FROM_BOT)return;if(window.fbq)fbq('track',ev,params)}catch(e){}}
 function track(n){try{(window.dataLayer=window.dataLayer||[]).push({event:"cta_click",cta:n})}catch(e){}}
 document.querySelectorAll("[data-cta]").forEach(el=>el.addEventListener("click",()=>track(el.dataset.cta)));
 document.querySelectorAll(".js-bot").forEach(b=>{b.href=TELEGRAM_URL;b.addEventListener("click",()=>px("Lead",{content_name:"Безкоштовна участь: перехід у бот"}))});
 document.querySelectorAll(".js-testers").forEach(b=>b.addEventListener("click",e=>{px("AddToCart",{value:300,currency:"UAH",content_name:"Тестери"});if(TESTERS_URL)return;e.preventDefault();const w=document.getElementById("testersInfo");w.textContent=TESTERS_TEXT||"Посилання на оплату тестерів додати.";w.classList.add("on")}));
 const tg=document.querySelector(".js-tg");tg.href=TELEGRAM_URL;tg.target="_blank";tg.rel="noopener";
 const QS=new URLSearchParams(location.search);
+/* Людина прийшла з бота: у посиланні ?tg=<Telegram ID>. Записуємо, що вона відкрила лендінг. */
+const TG_ID=(QS.get("tg")||"").replace(/\D/g,"").slice(0,15);
+const FROM_BOT=!!TG_ID;
+if(FROM_BOT&&VIEW_URL){try{fetch(VIEW_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"view",tg:TG_ID,date:new Date().toLocaleString("uk-UA",{timeZone:"Europe/Kyiv"})})})}catch(e){}}
 const ON_TESTERS_PAGE=/\/testers/.test(location.pathname)||QS.has("testers");
 const ON_SUCCESS_PAGE=!ON_TESTERS_PAGE&&(/\/success/.test(location.pathname)||QS.has("success"));
 if(ON_TESTERS_PAGE){document.body.classList.add("is-testers");px("Purchase",{value:300,currency:"UAH",content_name:"Тестери"})}
@@ -532,7 +537,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href*="t.me/ko
 (function(){const cm=document.getElementById("cm"),f=document.getElementById("cmForm"),er=document.getElementById("cmErr");let last=null;
 function open(){cm.classList.remove("done");cm.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("cmBot").focus(),50)}
 function close(){cm.classList.remove("on");document.body.style.overflow="";if(last)last.focus()}
-window.addEventListener("click",e=>{const a=e.target.closest("a.js-bot");if(!a||a.closest("#cm,#success,#testers-ok"))return;
+window.addEventListener("click",e=>{if(FROM_BOT)return;const a=e.target.closest("a.js-bot");if(!a||a.closest("#cm,#success,#testers-ok"))return;
  e.preventDefault();e.stopPropagation();last=a;track("choice-open");open()},true);
 cm.addEventListener("click",e=>{if(e.target===cm||e.target.closest("[data-cm-close]"))close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cm.classList.contains("on"))close()});
