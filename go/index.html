@@ -97,7 +97,16 @@ function choose(ev, channel, open) {
   setTimeout(open, WAIT_MS);
 }
 document.getElementById("tg").addEventListener("click", function (e) { choose(e, "Telegram", openTelegram); });
-document.getElementById("vb").addEventListener("click", function (e) { choose(e, "Viber", function () { location.href = VIBER_URL; }); });
+/* Клік по Viber: ім'я невідоме, тому пишемо в таблицю заявок лише факт кліку з міткою відео */
+function logViber() {
+  if (TEST) return;
+  try {
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "lead", date: new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" }), name: "Viber (без імені)", phone: "", contact: "",
+        source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "VIBER: клік по кнопці, людина вступає в групу" }) });
+  } catch (x) {}
+}
+document.getElementById("vb").addEventListener("click", function (e) { logViber(); choose(e, "Viber", function () { location.href = VIBER_URL; }); });
 
 /* Форма: ім'я і телефон -> таблиця заявок */
 const f = document.getElementById("f"), er = document.getElementById("err");
