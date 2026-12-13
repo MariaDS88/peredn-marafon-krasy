@@ -103,7 +103,7 @@ function logViber() {
   try {
     fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ type: "lead", date: new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" }), name: "Viber (без імені)", phone: "", contact: "",
-        source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "VIBER: клік по кнопці, людина вступає в групу" }) });
+        source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "VIBER: клік по кнопці, людина вступає в групу. Реклама: " + (v || "без мітки") }) });
   } catch (x) {}
 }
 document.getElementById("vb").addEventListener("click", function (e) { logViber(); choose(e, "Viber", function () { location.href = VIBER_URL; }); });
@@ -117,7 +117,7 @@ f.addEventListener("submit", async function (e) {
   if (String(d.phone || "").replace(/\D/g, "").length < 10) { er.textContent = "Перевір номер телефону."; er.style.display = "block"; return; }
   er.style.display = "none"; f.classList.add("sending");
   const body = { type: "lead", date: new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" }), name: d.name, phone: d.phone, contact: "",
-    source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "ЗАЯВКА: зв'язатися щодо марафону" };
+    source: "Реклама: " + (v || "без мітки"), city: "", np: "", comment: "ЗАЯВКА: зв'язатися щодо марафону. Реклама: " + (v || "без мітки") };
   let ok = false;
   if (!TEST) { try { await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }); ok = true; } catch (x) {} }
   else ok = true;
