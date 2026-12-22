@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Код твоєї краси - анкета</title>
+<style>
+:root{--bg:#F5EDE3;--card:#FFFBF6;--pink2:#F9EEEC;--rose:#C85C78;--rose2:#B04D68;--rose-l:#E28DA2;--ink:#3E2C26;--ink2:#7D6A60;--line:#E4D5C4}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 14px 40px;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.box{max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 18px 24px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--pink2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.head{text-align:center}
+h1{margin:14px 0 8px;font:400 26px/1.25 Georgia,"Times New Roman",serif}
+h2{margin:28px 0 4px;font:400 20px/1.3 Georgia,"Times New Roman",serif}
+p{margin:0}
+.sub{color:var(--ink2);font-size:15px}
+fieldset{border:0;margin:0;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+legend{float:left;width:100%;padding:0;font-weight:600;font-size:15px}
+.stars{clear:both;display:flex;flex-direction:row-reverse;justify-content:flex-end}
+.stars input,.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:34px;line-height:1.2;padding:0 5px;color:var(--line);cursor:pointer}
+.stars input:checked ~ label{color:var(--rose)}
+.stars input:focus-visible + label{outline:2px solid var(--rose)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts.row{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative;display:block;cursor:pointer}
+.opt span{display:block;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:15px}
+.row .opt span{text-align:center;padding:12px 4px}
+.opt input:checked + span{border-color:var(--rose);background:var(--pink2);font-weight:600}
+.opt input:checked + span::before{content:"\2713\00a0 ";color:var(--rose2)}
+.opt input:focus-visible + span{outline:2px solid var(--rose)}
+.field{width:100%;margin-top:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.field:focus{outline:2px solid var(--rose-l);border-color:transparent}
+.btn{display:block;width:100%;margin-top:18px;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--rose-l),var(--rose));color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.btn.ghost{margin-top:10px;background:transparent;color:var(--rose2);border:1.5px solid var(--rose-l)}
+.btn:disabled{opacity:.6}
+.err{margin-top:10px;color:var(--rose2);font-size:14px;text-align:center}
+.price{margin:14px 0;font:400 30px/1.2 Georgia,serif;color:var(--rose2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="box">
+
+  <form id="survey" novalidate>
+    <div class="head">
+      <span class="chip">Код твоєї краси</span>
+      <h1>У тебе є можливість подякувати нам, заповнивши анкету</h1>
+      <p class="sub">Наскільки корисною та зрозумілою була інформація? Постав зірочки за кожен день.</p>
+    </div>
+    <div id="days"></div>
+
+    <h2>Обери свій подарунок</h2>
+    <p class="sub">Можна позначити все, що цікаво.</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="gift" value="Консультація Ольги по шкірі"><span>Безкоштовна консультація з догляду за шкірою обличчя від Ольги</span></label>
+      <label class="opt"><input type="checkbox" name="gift" value="Консультація нутриціолога Марії"><span>Безкоштовна консультація нутриціолога Марії</span></label>
+      <label class="opt"><input type="checkbox" name="gift" value="Підбір тестерів"><span>Підбір тестерів під мою шкіру</span></label>
+    </div>
+
+    <h2>Куди тобі зручно написати?</h2>
+    <p class="sub">Ми напишемо, дзвонити не будемо.</p>
+    <div class="opts row">
+      <label class="opt"><input type="radio" name="messenger" value="Telegram"><span>Telegram</span></label>
+      <label class="opt"><input type="radio" name="messenger" value="Viber"><span>Viber</span></label>
+      <label class="opt"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+    </div>
+    <input class="field" name="name" autocomplete="name" placeholder="Твоє ім'я" aria-label="Твоє ім'я">
+    <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон, +380" aria-label="Телефон">
+    <p class="err" id="err1" role="alert"></p>
+    <button class="btn" type="submit">Відправити</button>
+  </form>
+
+  <section id="offer" class="head" hidden>
+    <span class="chip">Дякуємо, твої відповіді вже в нас</span>
+    <h1>Хочеш відчути все на своїй шкірі?</h1>
+    <p>Запрошуємо на практичний марафон: 4 дні повноцінного догляду з тестерами під основні потреби шкіри.</p>
+    <p class="price">500 грн</p>
+    <button class="btn" type="button" id="want">Хочу</button>
+    <button class="btn ghost" type="button" data-back>Повернутися назад</button>
+  </section>
+
+  <form id="order" novalidate hidden>
+    <div class="head">
+      <h1>Куди надіслати тестери?</h1>
+      <p class="sub">Практичний марафон, 4 дні - 500 грн.</p>
+    </div>
+    <input class="field" name="fio" autocomplete="name" placeholder="Прізвище та ім'я" aria-label="Прізвище та ім'я">
+    <input class="field" name="city" autocomplete="address-level2" placeholder="Місто або село" aria-label="Місто або село">
+    <input class="field" name="np" placeholder="Відділення або поштомат Нової пошти" aria-label="Відділення або поштомат Нової пошти">
+    <p class="err" id="err2" role="alert"></p>
+    <button class="btn" type="submit" id="pay">Замовити</button>
+    <button class="btn ghost" type="button" data-back>Повернутися назад</button>
+  </form>
+
+  <section id="done" class="head" hidden>
+    <h1>Заявка прийнята!</h1>
+    <p>Ми напишемо тобі та надішлемо реквізити для оплати.</p>
+    <button class="btn ghost" type="button" data-back>Повернутися до анкети</button>
+  </section>
+
+</main>
+<script>
+/* ===== НАЛАШТУВАННЯ ===== */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzc_Rc8uOOILTej5Mbt8Ytgh3L1ll0sxmRKhwn4PlLtG6Q-8_KV9qUezZke6nKOnaSB/exec";
+const PAY_URL = "";   // посилання на оплату 500 грн; коли є, кнопка веде на оплату
+/* ======================== */
+
+const DAYS = [["Основний догляд"],["Додатковий догляд"],["Детокс і зволоження"],["Догляд за тілом"],["Нутриціологія"]].map(d => d[0]);
+const $ = id => document.getElementById(id);
+$("days").innerHTML = DAYS.map((t, i) => `<fieldset><legend>День ${i+1}. ${t}</legend><div class="stars">` +
+  [5,4,3,2,1].map(n => `<input type="radio" name="d${i}" id="d${i}s${n}" value="${n}"><label for="d${i}s${n}" title="${n} з 5">★<span hidden>${n}</span></label>`).join("") +
+  `</div></fieldset>`).join("");
+if (PAY_URL) $("pay").textContent = "Оплатити 500 грн";
+
+function show(id) {
+  ["survey","offer","order","done"].forEach(x => $(x).hidden = x !== id);
+  window.scrollTo(0, 0);
+}
+const now = () => new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" });
+const send = body => fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true,
+  headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+let person = {}, lastSent = "";
+
+$("survey").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = $("err1"), btn = e.target.querySelector(".btn");
+  const name = f.get("name").trim(), phone = f.get("phone").trim(), messenger = f.get("messenger");
+  err.textContent = !messenger ? "Обери, куди тобі написати."
+    : !name ? "Напиши, будь ласка, своє ім'я."
+    : phone.replace(/\D/g, "").length < 10 ? "Перевір номер телефону." : "";
+  if (err.textContent) return;
+  const stars = DAYS.map((t, i) => `${t}: ${f.get("d"+i) || "-"}`).join(", ");
+  const gifts = f.getAll("gift").join(", ") || "не обрано";
+  person = { name, phone, messenger };
+  const body = { type: "lead", name, phone, contact: messenger,
+    source: `АНКЕТА ВІДГУКІВ. Оцінки: ${stars}. Подарунок: ${gifts}` };
+  const key = JSON.stringify(body);
+  if (key !== lastSent) {
+    btn.disabled = true;
+    try { await send({ ...body, date: now() }); lastSent = key; }
+    catch (x) { err.textContent = "Не вдалося надіслати. Перевір інтернет і спробуй ще раз."; return; }
+    finally { btn.disabled = false; }
+  }
+  show("offer");
+});
+
+$("want").addEventListener("click", () => {
+  const o = $("order").elements;
+  if (!o.fio.value) o.fio.value = person.name || "";
+  show("order");
+});
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => show("survey")));
+
+$("order").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = $("err2"), btn = $("pay");
+  const fio = f.get("fio").trim(), city = f.get("city").trim(), np = f.get("np").trim();
+  err.textContent = !fio || !city || !np ? "Заповни, будь ласка, всі поля." : "";
+  if (err.textContent) return;
+  btn.disabled = true;
+  try {
+    await send({ type: "order", date: now(), name: fio, phone: person.phone, city, np, contact: person.messenger,
+      comment: "ПРАКТИЧНИЙ МАРАФОН 4 дні, 500 грн. Оплату перевірити" });
+  } catch (x) { err.textContent = "Не вдалося надіслати. Перевір інтернет і спробуй ще раз."; return; }
+  finally { btn.disabled = false; }
+  if (PAY_URL) location.href = PAY_URL; else show("done");
+});
+</script>
+</body>
+</html>
