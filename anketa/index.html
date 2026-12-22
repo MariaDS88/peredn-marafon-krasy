@@ -38,6 +38,11 @@ legend{float:left;width:100%;padding:0;font-weight:600;font-size:15px}
 .btn:disabled{opacity:.6}
 .err{margin-top:10px;color:var(--rose2);font-size:14px;text-align:center}
 .price{margin:14px 0;font:400 30px/1.2 Georgia,serif;color:var(--rose2)}
+.small{font-size:14px}
+.gifts .opt span{position:relative;padding-left:50px}
+.gifts .opt span::after{content:"";position:absolute;left:14px;top:50%;margin-top:-12px;width:24px;height:24px;border:2px solid var(--rose);border-radius:6px;background:#fff}
+.gifts .opt input:checked + span::before{content:"\2713";position:absolute;left:14px;top:50%;margin-top:-12px;width:24px;line-height:24px;text-align:center;color:#fff;z-index:1}
+.gifts .opt input:checked + span::after{background:var(--rose)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -47,15 +52,14 @@ legend{float:left;width:100%;padding:0;font-weight:600;font-size:15px}
   <form id="survey" novalidate>
     <div class="head">
       <span class="chip">Передноворічний марафон краси</span>
-      <h1>У тебе є можливість подякувати нам, заповнивши анкету</h1>
-      <p class="sub">А в кінці на тебе чекає подарунок.</p>
-      <p class="sub">Наскільки корисною та зрозумілою була інформація? Постав зірочки за кожен день.</p>
+      <h1>Заповни анкету і отримай подарунок</h1>
+      <p class="sub small">Постав зірочки за кожен день: наскільки доступною була інформація.</p>
     </div>
     <div id="days"></div>
 
     <h2>Обери свій подарунок</h2>
-    <p class="sub">Можна позначити все, що цікаво.</p>
-    <div class="opts">
+    <p class="sub">Постав галочку біля того, що цікаво. Можна кілька.</p>
+    <div class="opts gifts">
       <label class="opt"><input type="checkbox" name="gift" value="Консультація Ольги по шкірі"><span>Безкоштовна консультація з догляду за шкірою обличчя від Ольги</span></label>
       <label class="opt"><input type="checkbox" name="gift" value="Консультація нутриціолога Марії"><span>Безкоштовна консультація нутриціолога Марії</span></label>
       <label class="opt"><input type="checkbox" name="gift" value="Підбір тестерів"><span>Підбір тестерів під мою шкіру</span></label>
