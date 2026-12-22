@@ -137,6 +137,7 @@ $("survey").addEventListener("submit", async e => {
   person = { name, phone, messenger };
   const body = { type: "lead", name, phone, contact: messenger,
     source: `АНКЕТА ВІДГУКІВ. Оцінки: ${stars}. Подарунок: ${gifts}` };
+  body.comment = body.source;   // розгорнута версія скрипта пише в стовпець «Коментар»
   const key = JSON.stringify(body);
   if (key !== lastSent) {
     btn.disabled = true;
